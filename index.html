@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>太空战机 - Space Shooter</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="game-canvas"></canvas>
+        
+        <!-- 启动界面 -->
+        <div id="start-screen" class="screen">
+            <h1 class="title">太空战机</h1>
+            <p class="subtitle">SPACE SHOOTER</p>
+            <div class="instructions">
+                <p>🎮 拖动飞机移动</p>
+                <p>💥 消灭敌机获得分数</p>
+                <p>❤️ 别让敌机撞到你！</p>
+            </div>
+            <div class="high-score-display">
+                <span>最高分: </span>
+                <span id="high-score-value">0</span>
+            </div>
+            <button id="start-btn" class="btn neon-btn">开始游戏</button>
+        </div>
+        
+        <!-- 游戏界面 HUD -->
+        <div id="game-hud" class="hud hidden">
+            <div class="score-display">
+                <span>分数: </span>
+                <span id="score-value">0</span>
+            </div>
+            <div class="lives-display">
+                <span id="lives-value">❤️❤️❤️</span>
+            </div>
+        </div>
+        
+        <!-- 游戏结束界面 -->
+        <div id="gameover-screen" class="screen hidden">
+            <h2 class="gameover-title">游戏结束</h2>
+            <div class="final-score">
+                <p>最终分数</p>
+                <p id="final-score-value" class="big-score">0</p>
+            </div>
+            <div class="high-score-final">
+                <span>最高分: </span>
+                <span id="high-score-final">0</span>
+            </div>
+            <button id="restart-btn" class="btn neon-btn">再来一局</button>
+        </div>
+    </div>
+    
+    <script src="js/utils.js"></script>
+    <script src="js/entities.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>

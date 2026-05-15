@@ -1,0 +1,202 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    overflow: hidden;
+    touch-action: none;
+    background: #0a0e27;
+}
+
+#game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(180deg, #0a0e27 0%, #1a1f3a 50%, #0f142e 100%);
+}
+
+#game-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(10, 14, 39, 0.95);
+    z-index: 10;
+    padding: 20px;
+}
+
+.screen.hidden {
+    display: none;
+}
+
+.title {
+    font-family: 'Orbitron', monospace;
+    font-size: 3rem;
+    font-weight: 900;
+    color: #00ffff;
+    text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff, 0 0 40px #00ffff;
+    margin-bottom: 0.5rem;
+    text-align: center;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+.subtitle {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.2rem;
+    color: #ff0066;
+    text-shadow: 0 0 10px #ff0066;
+    margin-bottom: 2rem;
+    letter-spacing: 3px;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff, 0 0 40px #00ffff; }
+    to { text-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff, 0 0 80px #00ffff, 0 0 120px #00ffff; }
+}
+
+.instructions {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: #ffffff;
+}
+
+.instructions p {
+    font-size: 1.1rem;
+    margin: 0.8rem 0;
+    opacity: 0.9;
+}
+
+.high-score-display,
+.high-score-final {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.2rem;
+    color: #ffd700;
+    text-shadow: 0 0 10px #ffd700;
+    margin-bottom: 2rem;
+}
+
+.btn {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.3rem;
+    font-weight: 700;
+    padding: 15px 50px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.neon-btn {
+    background: linear-gradient(135deg, #00ffff 0%, #0088ff 100%);
+    color: #0a0e27;
+    box-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff, inset 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+.neon-btn:hover,
+.neon-btn:active {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px #00ffff, 0 0 60px #00ffff, 0 0 100px #00ffff, inset 0 0 30px rgba(255, 255, 255, 0.5);
+}
+
+.hud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.hud.hidden {
+    display: none;
+}
+
+.score-display,
+.lives-display {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.2rem;
+    color: #00ffff;
+    text-shadow: 0 0 10px #00ffff;
+}
+
+.gameover-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #ff0066;
+    text-shadow: 0 0 10px #ff0066, 0 0 20px #ff0066, 0 0 40px #ff0066;
+    margin-bottom: 2rem;
+}
+
+.final-score {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.final-score p:first-child {
+    font-size: 1.3rem;
+    color: #ffffff;
+    margin-bottom: 0.5rem;
+    opacity: 0.8;
+}
+
+.big-score {
+    font-family: 'Orbitron', monospace;
+    font-size: 4rem;
+    font-weight: 900;
+    color: #ffd700;
+    text-shadow: 0 0 20px #ffd700, 0 0 40px #ffd700;
+}
+
+@media (max-width: 480px) {
+    .title {
+        font-size: 2.2rem;
+    }
+    
+    .subtitle {
+        font-size: 1rem;
+    }
+    
+    .instructions p {
+        font-size: 1rem;
+    }
+    
+    .btn {
+        font-size: 1.1rem;
+        padding: 12px 40px;
+    }
+    
+    .score-display,
+    .lives-display {
+        font-size: 1rem;
+    }
+    
+    .gameover-title {
+        font-size: 2rem;
+    }
+    
+    .big-score {
+        font-size: 3rem;
+    }
+}
